@@ -1,8 +1,10 @@
 # 使用 Node.js 作為基底
 FROM node:20-slim
 
-# 安裝 Python 3 和 pip
-RUN apt-get update && apt-get install -y python3 python3-pip python3-venv && rm -rf /var/lib/apt/lists/*
+# 安裝 Python 3、pip、procps (提供 ps 命令供 concurrently 使用) 並建立 python 連結
+RUN apt-get update && apt-get install -y python3 python3-pip python3-venv procps && \
+    ln -sf /usr/bin/python3 /usr/bin/python && \
+    rm -rf /var/lib/apt/lists/*
 
 # 設定工作目錄
 WORKDIR /app

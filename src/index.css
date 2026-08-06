@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+/* ─── Tailwind v4 Theme: Custom Fonts ─── */
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* ─── Design System: CSS Custom Properties ─── */
+:root {
+  /* Backgrounds */
+  --bg-primary: #080b16;
+  --bg-surface: #0e1225;
+  --bg-card: rgba(14, 18, 40, 0.55);
+  --bg-card-hover: rgba(20, 28, 60, 0.55);
+
+  /* Borders */
+  --border-subtle: rgba(0, 200, 255, 0.07);
+  --border-accent: rgba(0, 212, 255, 0.22);
+  --border-glow: rgba(0, 212, 255, 0.45);
+
+  /* Accent Colors */
+  --color-cyan: #00d4ff;
+  --color-green: #00ff88;
+  --color-red: #ff4466;
+  --color-amber: #ffaa00;
+  --color-purple: #a855f7;
+
+  /* Text */
+  --text-primary: #e8edf5;
+  --text-secondary: #6b7da0;
+  --text-muted: #354160;
+
+  /* Effects */
+  --glass-blur: 20px;
+}
+
+/* ─── Global Base ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+/* Subtle radial ambient light */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 212, 255, 0.06), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(0, 255, 136, 0.03), transparent);
+}
+
+::selection {
+  background: var(--color-cyan);
+  color: var(--bg-primary);
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* ─── Keyframe Animations ─── */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -300% 0;
+  }
+  100% {
+    background-position: 300% 0;
+  }
+}
+
+@keyframes glow-breathe {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* ─── Glassmorphism ─── */
+.glass {
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--border-subtle);
+}
+
+.glass-hover:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-accent);
+  box-shadow: 0 0 24px rgba(0, 212, 255, 0.08);
+}
+
+/* ─── Gradient Border Card ─── */
+.gradient-border {
+  position: relative;
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: none;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    var(--color-cyan),
+    var(--color-green),
+    var(--color-purple),
+    var(--color-cyan)
+  );
+  background-size: 300% 300%;
+  animation: shimmer 6s ease-in-out infinite;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.25;
+  transition: opacity 0.4s ease;
+}
+
+.gradient-border:hover::before {
+  opacity: 0.5;
+}
+
+/* ─── Status Dot with Pulse Ring ─── */
+.status-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+.status-dot.live {
+  background: var(--color-green);
+  box-shadow: 0 0 6px var(--color-green);
+}
+
+.status-dot.live::after {
+  background: var(--color-green);
+}
+
+.status-dot.syncing {
+  background: var(--color-amber);
+  box-shadow: 0 0 6px var(--color-amber);
+}
+
+.status-dot.syncing::after {
+  background: var(--color-amber);
+}
+
+/* ─── SVG Countdown Ring ─── */
+.countdown-ring {
+  transform: rotate(-90deg);
+}
+
+.countdown-ring .track {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+  opacity: 0.35;
+}
+
+.countdown-ring .progress {
+  fill: none;
+  stroke: var(--color-cyan);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear;
+  filter: drop-shadow(0 0 3px var(--color-cyan));
+}
+
+/* ─── Rate Highlight Glow ─── */
+.rate-best {
+  text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+.rate-worst {
+  text-shadow: 0 0 10px rgba(255, 68, 102, 0.5);
+}
+
+/* ─── No-scrollbar utility ─── */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
